@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novis Energy</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ═══ HEADER ═══ -->
+    <header id="mainHeader">
+        <div class="header-inner">
+            <div class="logo-area" onclick="navigate('home')">
+                <img class="logo-icon" src="assets/apple-touch-icon.png" alt="Novis Energy Logo">
+                <span class="logo-name">Novis Energy</span>
+            </div>
+            <nav>
+                <button class="nav-btn" data-page="home" onclick="navigate('home')">HOME</button>
+                <button class="nav-btn" data-page="about" onclick="scrollHome('about')">ABOUT US</button>
+                <button class="nav-btn" data-page="services-page" onclick="navigate('services-page')">OUR
+                    SERVICES</button>
+                <button class="nav-btn" data-page="contact" onclick="scrollHome('contact')">CONTACT</button>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                    <span class="theme-label">DARK</span>
+                </button>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+    <div class="drawer" id="drawer">
+        <button class="drawer-close" onclick="closeDrawer()">✕</button>
+        <button class="nav-btn" onclick="navigate('home');closeDrawer()">HOME</button>
+        <button class="nav-btn" onclick="scrollHome('about');closeDrawer()">ABOUT US</button>
+        <button class="nav-btn" onclick="navigate('services-page');closeDrawer()">OUR SERVICES</button>
+        <button class="nav-btn" onclick="scrollHome('contact');closeDrawer()">CONTACT</button>
+        <button class="theme-toggle drawer-theme-btn" id="drawerThemeToggle" onclick="toggleTheme()"
+            aria-label="Toggle dark mode">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-label">Switch to Dark Mode</span>
+        </button>
+    </div>
+    <div id="page-home" class="page active">
+
+        <div class="carousel-wrap">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-slide" style="background-image:url('assets/1.jpg')"></div>
+                <div class="carousel-slide" style="background-image:url('assets/2.jpg')"></div>
+                <div class="carousel-slide" style="background-image:url('assets/3.jpg')"></div>
+                <div class="carousel-slide" style="background-image:url('assets/4.jpg')"></div>
+                <div class="carousel-slide" style="background-image:url('assets/5.jpg')"></div>
+                <div class="carousel-slide" style="background-image:url('assets/6.jpg')"></div>
+                <div class="carousel-slide" style="background-image:url('assets/7.jpg')"></div>
+                <div class="carousel-slide" style="background-image:url('assets/8.jpg')"></div>
+                <div class="carousel-slide" style="background-image:url('assets/9.jpg')"></div>
+            </div>
+
+            <button class="carousel-btn prev" onclick="carouselPrev()">&#8249;</button>
+            <button class="carousel-btn next" onclick="carouselNext()">&#8250;</button>
+
+            <div class="dots" id="dots"></div>
+        </div>
+
+        <!-- About + Core Values -->
+        <div id="home-about" class="about-section">
+            <div class="two-col">
+                <div>
+                    <h2 class="section-label">ABOUT US</h2>
+                    <div class="section-bar"></div>
+                    <p class="body-text">Headquartered in Abuja, Nigeria, Novis Energy is a leading provider of solar
+                        and renewable energy solutions dedicated to powering a sustainable future across Africa.</p>
+                    <p class="body-text">We specialize in delivering clean, climate-friendly, and bankable energy
+                        systems tailored to meet the unique needs of individuals, businesses, and communities.</p>
+                    <p class="body-text">With a growing portfolio of solar installations and off-grid projects, Novis
+                        Energy is committed to bridging the energy gap through reliable, eco-friendly technologies.</p>
+                    <p class="body-text">Our mission is to accelerate the transition to clean energy by empowering
+                        homes, enterprises, and institutions with sustainable power alternatives.</p>
+                    <p class="body-text italic-green">This is more than energy — it's about creating lasting impact for
+                        generations to come.</p>
+                </div>
+                <div class="col-divider"></div>
+                <div>
+                    <h2 class="section-label">CORE VALUES</h2>
+                    <div class="section-bar"></div>
+                    <p class="tribe-text">A <span class="tribe-hl">TRIBE</span> of believers, powered by our values</p>
+                    <p class="tribe-text">We have a diverse team of professionals with expertise in engineering,
+                        strategy, innovation and business management. Our common thread is value creation and commitment
+                        to a carbon neutral world.</p>
+                    <p class="tribe-text">We call ourselves the <span class="tribe-hl">Green TRIBE</span>: Teamwork with
+                        stakeholders, Respect for earth's resources, Innovation for a carbon-neutral environment,
+                        Beneficence to help humanity live better, and Excellence in all we do.</p>
+                    <div class="values-grid">
+                        <div class="value-chip">
+                            <div class="value-icon">🤝</div><span class="value-name">Teamwork</span>
+                        </div>
+                        <div class="value-chip">
+                            <div class="value-icon">💚</div><span class="value-name">Respect</span>
+                        </div>
+                        <div class="value-chip">
+                            <div class="value-icon">💡</div><span class="value-name">Innovation</span>
+                        </div>
+                        <div class="value-chip">
+                            <div class="value-icon">🌱</div><span class="value-name">Beneficence</span>
+                        </div>
+                        <div class="value-chip">
+                            <div class="value-icon">⭐</div><span class="value-name">Excellence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Preview -->
+        <div id="home-services" class="services-section">
+            <div class="section-header">
+                <h2 class="section-label">OUR SERVICES</h2>
+                <div class="section-bar"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" onclick="navigate('solar')">
+                    <div class="card-thumb" style="background-image:url('assets/solar.jpg')"></div>
+                    <div class="card-body">
+                        <div class="card-title">Solar Energy Solutions</div><span class="card-link">Learn more →</span>
+                    </div>
+                </div>
+                <div class="service-card" onclick="navigate('gas-biofuels')">
+                    <div class="card-thumb" style="background-image:url('assets/biofuel.jpg')"></div>
+                    <div class="card-body">
+                        <div class="card-title">Gas &amp; Biofuels</div><span class="card-link">Learn more →</span>
+                    </div>
+                </div>
+                <div class="service-card" onclick="navigate('sustainable-transport')">
+                    <div class="card-thumb" style="background-image:url('assets/car.jpg')"></div>
+                    <div class="card-body">
+                        <div class="card-title">Sustainable Transport</div><span class="card-link">Learn more →</span>
+                    </div>
+                </div>
+                <div class="service-card" onclick="navigate('wind-farms')">
+                    <div class="card-thumb" style="background-image:url('assets/wind.jpg')"></div>
+                    <div class="card-body">
+                        <div class="card-title">Wind Farms</div><span class="card-link">Learn more →</span>
+                    </div>
+                </div>
+                <div class="service-card" onclick="navigate('geothermal')">
+                    <div class="card-thumb" style="background-image:url('assets/power.jpg')"></div>
+                    <div class="card-body">
+                        <div class="card-title">Geothermal Power Plants</div><span class="card-link">Learn more →</span>
+                    </div>
+                </div>
+                <div class="service-card" onclick="navigate('waste-to-energy')">
+                    <div class="card-thumb" style="background-image:url('assets/waste.jpg')"></div>
+                    <div class="card-body">
+                        <div class="card-title">Waste to Energy</div><span class="card-link">Learn more →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div id="home-contact" class="contact-section">
+            <h2 class="section-label">CONTACT US</h2>
+            <div class="section-bar"></div>
+            <p class="contact-intro">Ready to transform your energy future? Reach out and let's build sustainable
+                solutions together.</p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-card-icon">📍</div>
+                    <h3>Head Office</h3>
+                    <p>Abuja, Nigeria<br>Federal Capital Territory</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon">✉️</div>
+                    <h3>Email Us</h3>
+                    <p><a href="mailto:info@novisenergy.ng">info@novisenergy.ng</a></p>
+                </div>
+                <div class="contact-form">
+                    <h3>Send a Message</h3>
+                    <form id="novisForm" novalidate>
+                        <div class="form-row">
+                            <div class="field-group">
+                                <label class="field-label" for="fname">Full Name</label>
+                                <div class="field-wrap">
+                                    <input class="form-input" id="fname" name="name" type="text"
+                                        placeholder="Your full name">
+                                    <span class="field-icon">👤</span>
+                                </div>
+                                <span class="field-error" id="err-name"></span>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="femail">Email Address</label>
+                                <div class="field-wrap">
+                                    <input class="form-input" id="femail" name="email" type="email"
+                                        placeholder="you@example.com">
+                                    <span class="field-icon">✉️</span>
+                                </div>
+                                <span class="field-error" id="err-email"></span>
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="fsubject">Subject</label>
+                            <div class="field-wrap">
+                                <input class="form-input" id="fsubject" name="subject" type="text"
+                                    placeholder="How can we help?">
+                                <span class="field-icon">📋</span>
+                            </div>
+                            <span class="field-error" id="err-subject"></span>
+                        </div>
+                        <div class="field-group has-textarea">
+                            <label class="field-label" for="fmessage">Message</label>
+                            <div class="field-wrap">
+                                <textarea class="form-textarea" id="fmessage" name="message"
+                                    placeholder="Tell us about your project..."></textarea>
+                                <span class="field-icon">💬</span>
+                            </div>
+                            <span class="field-error" id="err-message"></span>
+                        </div>
+                        <div class="form-footer">
+                            <span class="form-status" id="formStatus"></span>
+                            <button class="btn-submit" type="submit">
+                                <span class="btn-text">SEND MESSAGE</span>
+                                <span class="btn-spinner" id="btnSpinner"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer>© Copyright Novis Energy. All Rights Reserved</footer>
+    </div>
+
+    <!-- ══════════════════════════
+       PAGE: SERVICES
+  ══════════════════════════ -->
+    <div id="page-services-page" class="page">
+        <div class="page-hero" style="background-image:url('assets/novis2.png');"></div>
+        <div class="services-intro">
+            <div class="section-label small-label">OUR COMPREHENSIVE SOLUTIONS</div>
+            <div class="section-bar"></div>
+            <p>We provide cutting-edge renewable energy solutions and sustainable transport technologies to drive
+                Africa's clean energy transformation.</p>
+        </div>
+        <div class="svc-row-wrap">
+            <div class="svc-row">
+                <div class="svc-img" style="background-image:url('assets/keke.jpg');"></div>
+                <div class="svc-text">
+                    <div class="svc-title">SMART MOBILITY – SOLAR POWERED TRANSPORT SOLUTIONS</div>
+                    <div class="svc-sub">Electric Tricycles</div>
+                    <div class="svc-bar"></div>
+                    <p class="svc-para">Revolutionary solar-powered electric tricycles designed for African urban and
+                        rural transportation needs. Our smart mobility solutions combine solar energy harvesting with
+                        efficient electric propulsion systems.</p>
+                    <p class="svc-para">These eco-friendly vehicles provide affordable, sustainable transportation while
+                        reducing carbon emissions and operating costs. Perfect for last-mile delivery, passenger
+                        transport, and commercial applications.</p>
+                    <p class="svc-para">Each tricycle features integrated solar panels, smart battery management
+                        systems, and GPS tracking capabilities for optimal performance and fleet management.</p>
+                </div>
+            </div>
+        </div>
+        <div class="svc-row-wrap alt">
+            <div class="svc-row reverse">
+                <div class="svc-img" style="background-image:url('assets/car2.jpg');"></div>
+                <div class="svc-text">
+                    <div class="svc-title">ELECTRIC VEHICLES (EV)</div>
+                    <div class="svc-sub">Next-Generation Mobility</div>
+                    <div class="svc-bar"></div>
+                    <p class="svc-para">Comprehensive electric vehicle solutions tailored for the African market. We
+                        offer a complete range of EVs from passenger cars to commercial vehicles, designed for
+                        durability and efficiency.</p>
+                    <p class="svc-para">Our EVs feature advanced battery technology, regenerative braking systems, and
+                        smart connectivity features. Built to withstand African road conditions while delivering
+                        superior performance.</p>
+                    <p class="svc-para">We provide complete lifecycle support including vehicle customization,
+                        maintenance services, and battery management to ensure optimal performance and longevity.</p>
+                </div>
+            </div>
+        </div>
+        <div class="svc-row-wrap">
+            <div class="svc-row">
+                <div class="svc-img" style="background-image:url('assets/charge.jpg');"></div>
+                <div class="svc-text">
+                    <div class="svc-title">ELECTRIC VEHICLE CHARGING INFRASTRUCTURE</div>
+                    <div class="svc-sub">Powering the EV Revolution</div>
+                    <div class="svc-bar"></div>
+                    <p class="svc-para">Building Africa's most comprehensive EV charging network with strategically
+                        located charging stations across urban and highway corridors.</p>
+                    <p class="svc-para">Features include fast DC charging, smart grid integration, mobile app
+                        connectivity, and solar-powered charging options. Each station is designed for reliability and
+                        user convenience.</p>
+                    <p class="svc-para">We offer turnkey charging solutions for businesses, municipalities, and
+                        residential complexes, complete with installation, maintenance, and 24/7 technical support.</p>
+                </div>
+            </div>
+        </div>
+        <div class="svc-row-wrap alt">
+            <div class="svc-row reverse">
+                <div class="svc-img" style="background-image:url('assets/renewable.png');"></div>
+                <div class="svc-text">
+                    <div class="svc-title">RENEWABLE ENERGY SYSTEM &amp; INFRASTRUCTURE</div>
+                    <div class="svc-sub">Sustainable Power Solutions</div>
+                    <div class="svc-bar"></div>
+                    <p class="svc-para">End-to-end renewable energy infrastructure development including solar farms,
+                        wind installations, and hybrid power systems. We design, build, and maintain large-scale
+                        renewable energy projects.</p>
+                    <p class="svc-para">Our solutions include grid-tied systems, off-grid installations, and microgrid
+                        development for communities and industrial applications.</p>
+                    <p class="svc-para">We provide comprehensive project management from feasibility studies and
+                        environmental assessments to construction, commissioning, and long-term operation and
+                        maintenance.</p>
+                </div>
+            </div>
+        </div>
+        <div class="svc-row-wrap">
+            <div class="svc-row">
+                <div class="svc-img" style="background-image:url('assets/inverter.jpg');"></div>
+                <div class="svc-text">
+                    <div class="svc-title">RESEARCH &amp; DEVELOPMENT</div>
+                    <div class="svc-sub">Innovation in Renewable Energy Technologies</div>
+                    <div class="svc-bar"></div>
+                    <p class="svc-para">Cutting-edge R&D in solar panels, battery storage systems, and power inverters
+                        specifically designed for African climate conditions and energy requirements.</p>
+                    <p class="svc-para">Our research focuses on improving efficiency, durability, and cost-effectiveness
+                        of renewable energy components. We collaborate with leading universities and research
+                        institutions.</p>
+                    <p class="svc-para">Key areas include advanced photovoltaic materials, next-generation battery
+                        chemistry, smart inverter technology, and energy management systems.</p>
+                </div>
+            </div>
+        </div>
+        <div class="svc-row-wrap alt">
+            <div class="svc-row reverse">
+                <div class="svc-img" style="background-image:url('assets/consultations.png');"></div>
+                <div class="svc-text">
+                    <div class="svc-title">CONSULTANCY &amp; TECHNICAL SERVICES</div>
+                    <div class="svc-sub">Expert Guidance for Your Energy Journey</div>
+                    <div class="svc-bar"></div>
+                    <p class="svc-para">Professional consulting services covering renewable energy project development,
+                        feasibility studies, regulatory compliance, and technical due diligence for investors and
+                        developers.</p>
+                    <p class="svc-para">Our expert team provides energy audits, system design optimization, performance
+                        monitoring, and troubleshooting services to maximize your renewable energy investments.</p>
+                    <p class="svc-para">We offer training programs, capacity building workshops, and technical support
+                        to help organizations successfully adopt and maintain renewable energy systems.</p>
+                </div>
+            </div>
+        </div>
+        <div class="cta-section">
+            <h2>Ready to Transform Your Energy Future?</h2>
+            <p>Partner with us to build sustainable, efficient, and cost-effective energy solutions for your business or
+                community.</p>
+            <button class="btn-cta"
+                onclick="window.location.href='mailto:info@novisenergy.ng?subject=Consultation%20Request'">GET
+                CONSULTATION</button>
+        </div>
+        <footer>© Copyright Novis Energy. All Rights Reserved</footer>
+    </div>
+
+    <!-- ══════════════════════════
+       PAGE: SOLAR
+  ══════════════════════════ -->
+    <div id="page-solar" class="page">
+        <div class="sub-hero" style="background-image:url('assets/solar.jpg');">
+            <div class="sub-hero-overlay"></div>
+            <div class="sub-hero-content">
+                <h1 class="sub-hero-title">SOLAR: Powering Africa with the World's Most Common Resource</h1>
+            </div>
+        </div>
+        <div class="content-block">
+            <h2 class="section-label">SOLAR ENERGY SOLUTIONS</h2>
+            <div class="section-bar"></div>
+            <p>Harnessing the power of the sun to provide sustainable, clean energy solutions across Africa. Our solar
+                technology delivers reliable, cost-effective power for communities, businesses, and industries.</p>
+        </div>
+        <footer>© Copyright Novis Energy. All Rights Reserved</footer>
+    </div>
+
+    <!-- ══════════════════════════
+       PAGE: GAS & BIOFUELS
+  ══════════════════════════ -->
+    <div id="page-gas-biofuels" class="page">
+        <div class="sub-hero" style="background-image:url('assets/biofuel.jpg');">
+            <div class="sub-hero-overlay"></div>
+            <div class="sub-hero-content">
+                <h1 class="sub-hero-title">Gas &amp; Biofuels: Clean Fuel for Africa's Future</h1>
+            </div>
+        </div>
+        <div class="generic-page-content">
+            <h2 class="section-label">GAS &amp; BIOFUELS</h2>
+            <div class="section-bar"></div>
+            <p>Novis Energy develops clean gas and biofuel solutions that complement our renewable energy portfolio,
+                providing transition fuels for industries and communities across Africa.</p>
+            <p>Our biofuel programmes convert organic waste and agricultural residues into usable energy, reducing
+                landfill burden while creating economic value from waste streams.</p>
+            <p>We work with communities, farmers, and enterprises to identify local feedstocks and implement bioenergy
+                systems that are both environmentally and economically sustainable.</p>
+        </div>
+        <footer>© Copyright Novis Energy. All Rights Reserved</footer>
+    </div>
+
+    <div id="page-sustainable-transport" class="page">
+        <div class="sub-hero" style="background-image:url('assets/car.jpg');">
+            <div class="sub-hero-overlay"></div>
+            <div class="sub-hero-content">
+                <h1 class="sub-hero-title">Sustainable Transport: Driving Africa's Electric Future</h1>
+            </div>
+        </div>
+        <div class="generic-page-content">
+            <h2 class="section-label">SUSTAINABLE TRANSPORT</h2>
+            <div class="section-bar"></div>
+            <p>From solar-powered tricycles to full electric vehicle fleets, Novis Energy is building the sustainable
+                mobility ecosystem Africa needs for the 21st century.</p>
+            <p>Our smart mobility solutions are engineered for African road conditions and climate, combining rugged
+                reliability with zero-emission propulsion and intelligent fleet management.</p>
+            <p>We partner with governments, logistics companies, and transport operators to electrify their fleets and
+                reduce operational costs while cutting carbon emissions significantly.</p>
+        </div>
+        <footer>© Copyright Novis Energy. All Rights Reserved</footer>
+    </div>
+
+    <!-- ══════════════════════════
+       PAGE: WIND FARMS
+  ══════════════════════════ -->
+    <div id="page-wind-farms" class="page">
+        <div class="sub-hero" style="background-image:url('assets/wind.jpg');">
+            <div class="sub-hero-overlay"></div>
+            <div class="sub-hero-content">
+                <h1 class="sub-hero-title">Wind Farms: Harnessing Africa's Winds for Clean Power</h1>
+            </div>
+        </div>
+        <div class="generic-page-content">
+            <h2 class="section-label">WIND FARMS</h2>
+            <div class="section-bar"></div>
+            <p>Africa's coastlines and highlands offer exceptional wind resources. Novis Energy develops onshore and
+                offshore wind projects that deliver utility-scale clean power across the continent.</p>
+            <p>Our wind farm projects are developed with rigorous environmental and community impact assessments,
+                ensuring clean energy generation goes hand-in-hand with local development.</p>
+            <p>From feasibility study through to construction, grid connection, and long-term operations, we manage wind
+                projects end-to-end for investors and power utilities.</p>
+        </div>
+        <footer>© Copyright Novis Energy. All Rights Reserved</footer>
+    </div>
+
+    <!-- ══════════════════════════
+       PAGE: GEOTHERMAL
+  ══════════════════════════ -->
+    <div id="page-geothermal" class="page">
+        <div class="sub-hero" style="background-image:url('assets/power.jpg');">
+            <div class="sub-hero-overlay"></div>
+            <div class="sub-hero-content">
+                <h1 class="sub-hero-title">Geothermal Power: Earth's Heat, Africa's Energy</h1>
+            </div>
+        </div>
+        <div class="generic-page-content">
+            <h2 class="section-label">GEOTHERMAL POWER PLANTS</h2>
+            <div class="section-bar"></div>
+            <p>The East African Rift Valley offers some of the world's finest geothermal resources. Novis Energy is
+                developing the technical capabilities and partnerships to tap this baseload renewable source.</p>
+            <p>Unlike solar and wind, geothermal power provides consistent 24/7 generation, making it a critical
+                complement to variable renewable sources in a balanced clean energy grid.</p>
+            <p>We are actively scoping geothermal development opportunities across the continent, collaborating with
+                governments and development finance institutions to unlock this vast resource.</p>
+        </div>
+        <footer>© Copyright Novis Energy. All Rights Reserved</footer>
+    </div>
+
+    <!-- ══════════════════════════
+       PAGE: WASTE TO ENERGY
+  ══════════════════════════ -->
+    <div id="page-waste-to-energy" class="page">
+        <div class="waste-hero">
+            <div class="waste-hero-overlay"></div>
+            <div class="waste-hero-text">
+                <h1>Converting Africa's Waste Challenge<br><span class="waste-sub">to Africa's Energy Feedstock</span>
+                </h1>
+            </div>
+        </div>
+        <div class="waste-section">
+            <h2 class="waste-heading">WASTE TO ENERGY</h2>
+            <div class="waste-bar"></div>
+            <p>Novis Energy is set to lead the net zero emissions charge by decreasing the amount of methane generated
+                from illegal dumpsites and landfills — methane has approximately 30× higher impact on the environment
+                than carbon dioxide.</p>
+            <p>Implementation of waste to energy systems is a high priority. Our target is to produce energy and
+                alternative fuel from waste through biochemical processes such as anaerobic digestion, fermentation, and
+                thermochemical processes like pyrolysis and gasification.</p>
+            <img src="assets/recycle.png" class="waste-img-block" alt="Waste to Energy process flow">
+            <p>As at 2018, there were over 2,000 waste to energy plants globally, with only two in Africa and none
+                currently operating in Nigeria.</p>
+            <p>As a research-focused organisation, we will utilise feasibility studies, innovation, technology, and
+                partnerships to determine the best waste to energy system capable of handling our specific waste types.
+            </p>
+        </div>
+        <div class="waste-section alt-bg">
+            <h2 class="waste-heading">NIGERIA WASTE TO ENERGY OPPORTUNITY</h2>
+            <div class="waste-bar"></div>
+            <img src="assets/nigeria.png" class="waste-img-block wide" alt="Nigeria waste to energy opportunity map">
+        </div>
+        <footer>© Copyright Novis Energy. All Rights Reserved</footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
