@@ -343,12 +343,30 @@ export default function HeroRide() {
       finale.classList.toggle('on', t >= 9.15);
     };
 
+    // Later scenes load only as the ride approaches them, not all at once on arrival.
+    const sceneStart = scenes.map((s) => s.keys[0][0]);
+    const loaded = layers.map((l) => !l.querySelector('img')?.dataset.src);
+    const loadScene = (i: number) => {
+      if (loaded[i]) return;
+      loaded[i] = true;
+      const img = layers[i].querySelector('img');
+      if (!img?.dataset.src) return;
+      img.srcset = img.dataset.srcset ?? '';
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+      delete img.dataset.srcset;
+    };
+    const loadAhead = (t: number) => {
+      for (let i = 0; i < layers.length; i++) if (!loaded[i] && t >= sceneStart[i] - 2.4) loadScene(i);
+    };
+
     const frame = () => {
       raf = 0;
       if (destroyed) return;
       const r = el.getBoundingClientRect();
       const span = Math.max(1, r.height - H);
       target = clamp(-r.top / span / 0.94) * T_END;
+      loadAhead(Math.max(target, cur));
       if (reduced) cur = target;
       else {
         cur += (target - cur) * 0.085;
@@ -389,7 +407,7 @@ export default function HeroRide() {
       <div className="ride-stage">
         {scenes.map((s, i) => (
           <div className="ride-layer" key={s.k} style={i === 0 ? undefined : { opacity: 0, visibility: 'hidden' }}>
-            <Photo k={s.k} priority={i < 2} />
+            <Photo k={s.k} priority={i === 0} hold={i > 1} />
           </div>
         ))}
         <div className="ride-shade" />

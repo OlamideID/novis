@@ -1,12 +1,14 @@
 import { photos, type PhotoKey } from './content';
 
-const WIDTHS = [640, 960, 1440, 2048, 2600];
+// Capped at 1920: past that the files get much heavier for little visible gain.
+const WIDTHS = [480, 768, 1080, 1440, 1920];
 
-export function photoUrl(key: PhotoKey, w = 1600, q = 72) {
-  return `https://images.unsplash.com/${photos[key].id}?auto=format&fit=crop&w=${w}&q=${q}`;
+/** Unsplash's CDN serves AVIF or WebP when the browser supports it (auto=format) and strips extra data (compress). */
+export function photoUrl(key: PhotoKey, w = 1440, q = 60) {
+  return `https://images.unsplash.com/${photos[key].id}?auto=format,compress&fit=crop&w=${w}&q=${q}`;
 }
 
-export function photoSrcSet(key: PhotoKey, max = 2600) {
+export function photoSrcSet(key: PhotoKey, max = 1920) {
   return WIDTHS.filter((w) => w <= max)
     .map((w) => `${photoUrl(key, w)} ${w}w`)
     .join(', ');
